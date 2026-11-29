@@ -198,8 +198,10 @@ This hooks into LiteLLM as a callback rather than wrapping our own calls,
 because the router retries and falls back on its own and those attempts get
 billed too. Cost comes from LiteLLM rather than a hardcoded price list.
 
-First run through it showed agent 0 making 11 of the 13 calls and about 70% of
-the spend, which was not what I expected.
+The first run showed agent 0 making 11 of the 13 calls and about 70% of the
+spend, which was not what I expected. That run stopped partway. Across 19
+complete logged runs, agent 0 made a median of 11 of 18 calls and about 39% of
+the spend.
 
 Langfuse tracing can be wired in alongside it - set `LANGFUSE_PUBLIC_KEY` and
 `LANGFUSE_SECRET_KEY` in `.env` and it registers automatically on startup,
