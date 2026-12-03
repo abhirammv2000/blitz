@@ -201,7 +201,9 @@ billed too. Cost comes from LiteLLM rather than a hardcoded price list.
 The first run showed agent 0 making 11 of the 13 calls and about 70% of the
 spend, which was not what I expected. That run stopped partway. Across 19
 complete logged runs, agent 0 made a median of 11 of 18 calls and about 39% of
-the spend.
+the spend. A complete run had a median cost of $0.27 and took about 4 minutes
+from its first model call to its last (median 243 seconds). All 19 ran on
+Gemini Flash models.
 
 Langfuse tracing can be wired in alongside it - set `LANGFUSE_PUBLIC_KEY` and
 `LANGFUSE_SECRET_KEY` in `.env` and it registers automatically on startup,
