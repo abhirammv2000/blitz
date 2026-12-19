@@ -1,8 +1,6 @@
 # Blitz
 
-**Enter a company URL. Get a complete marketing pipeline.**
-
-Blitz turns a single company URL into a full marketing package: research dossier, brand profile, audience segments, content strategy, sales outreach and ad creatives, start to finish with no manual steps.
+Blitz takes a company URL and produces a marketing package from it: a research dossier, a brand profile, audience segments, a content strategy, sales outreach and ad creatives, with no manual steps in between.
 
 ---
 
