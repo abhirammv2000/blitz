@@ -39,9 +39,7 @@ interface BlitzStore {
   reset: () => void
 }
 
-// ---------------------------------------------------------------------------
 // Main State Store (Zustand)
-// ---------------------------------------------------------------------------
 // This store holds all the data for a pipeline run and handles the real-time
 // connection to the backend. It's the central nervous system of the frontend.
 

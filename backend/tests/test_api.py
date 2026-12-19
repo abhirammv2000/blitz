@@ -63,9 +63,7 @@ async def _collect(monkeypatch, graph) -> list[dict]:
     return _parse(events)
 
 
-# ---------------------------------------------------------------------------
 # Endpoints
-# ---------------------------------------------------------------------------
 
 
 def test_health_reports_ok(client):
@@ -76,9 +74,7 @@ def test_pipeline_start_rejects_a_body_with_no_url(client):
     assert client.post("/pipeline/start", json={}).status_code == 422
 
 
-# ---------------------------------------------------------------------------
-# GET /pipeline/{run_id} - looking a run back up after the fact
-# ---------------------------------------------------------------------------
+# GET /pipeline/{run_id}: looking a run back up after the fact
 
 
 def test_unknown_run_id_is_a_404(client):
@@ -132,9 +128,7 @@ def test_a_run_that_only_got_through_research_reports_step_zero(client):
     assert body["complete"] is False
 
 
-# ---------------------------------------------------------------------------
-# Access key - open by default, gated once ACCESS_KEY is configured
-# ---------------------------------------------------------------------------
+# Access key: open by default, gated once ACCESS_KEY is configured
 
 
 def test_no_key_configured_means_every_route_is_open(client):
@@ -166,9 +160,7 @@ def test_health_never_needs_a_key(client, monkeypatch):
     assert client.get("/health").status_code == 200
 
 
-# ---------------------------------------------------------------------------
-# Daily run cap - the backstop for a leaked or over-shared access key
-# ---------------------------------------------------------------------------
+# Daily run cap: the backstop for a leaked or over-shared access key
 
 
 def test_pipeline_start_is_refused_once_the_daily_cap_is_hit(client, monkeypatch):
@@ -198,9 +190,7 @@ def test_pipeline_start_checks_the_cap_before_touching_the_graph(client, monkeyp
     assert called is False
 
 
-# ---------------------------------------------------------------------------
 # Streaming: the happy path
-# ---------------------------------------------------------------------------
 
 
 async def test_successful_run_streams_state_then_done(monkeypatch):
@@ -224,9 +214,7 @@ async def test_internal_langgraph_keys_are_not_leaked(monkeypatch):
     assert state["data"]["run_id"] == "run-1"
 
 
-# ---------------------------------------------------------------------------
 # Streaming: failure paths
-# ---------------------------------------------------------------------------
 
 
 async def test_completed_work_survives_a_later_failure(monkeypatch):
@@ -266,9 +254,7 @@ async def test_a_failed_run_does_not_also_report_done(monkeypatch):
     assert not any(e["type"] == "done" for e in events)
 
 
-# ---------------------------------------------------------------------------
 # Streaming: client disconnect
-# ---------------------------------------------------------------------------
 
 
 async def test_abandoning_the_stream_cancels_the_running_graph(monkeypatch):
@@ -297,9 +283,7 @@ async def test_the_progress_queue_is_released_after_a_run(monkeypatch):
     assert "run-1" not in _queues
 
 
-# ---------------------------------------------------------------------------
 # Image generation cost cap
-# ---------------------------------------------------------------------------
 
 
 @pytest.fixture

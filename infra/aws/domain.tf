@@ -20,7 +20,7 @@ data "aws_route53_zone" "root" {
   name  = var.domain_name
 }
 
-# --- API cert (ALB, regional - must be in var.aws_region) -----------------
+# API cert (ALB, regional: must be in var.aws_region)
 
 resource "aws_acm_certificate" "api" {
   count             = local.has_domain ? 1 : 0

@@ -32,7 +32,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    # -- Provider credentials -------------------------------------------------
+    # Provider credentials
     # Not required at import so the app can boot (and /health can answer) with
     # credentials absent; the call that needs one fails with a clear provider error.
     openai_api_key: str = ""
@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     # the value from .env; llm.py sets the env var litellm actually reads.
     langfuse_base_url: str = "https://cloud.langfuse.com"
 
-    # -- Model routing --------------------------------------------------------
+    # Model routing
     # "primary" handles agent synthesis; "mini" handles cheap utility calls.
     # Each falls back to the other provider, so one outage is not fatal.
     primary_model: str = "openai/gpt-4o"
@@ -57,7 +57,7 @@ class Settings(BaseSettings):
     mini_model: str = "openai/gpt-4o-mini"
     mini_fallback_model: str = "gemini/gemini-3.5-flash-lite"
 
-    # -- LLM request behaviour ------------------------------------------------
+    # LLM request behaviour
     # Sized from measured latency: the sales call runs 15-34s on the primary and
     # ~44s on the fallback, so a ceiling near 30s reads normal variance as failure.
     request_timeout_seconds: float = Field(default=90.0, gt=0)
@@ -68,7 +68,7 @@ class Settings(BaseSettings):
     router_allowed_fails: int = Field(default=3, ge=1)
     router_cooldown_seconds: int = Field(default=30, ge=0)
 
-    # -- Agent sampling -------------------------------------------------------
+    # Agent sampling
     # Lower for analysis, higher for creative copy.
     research_temperature: float = Field(default=0.4, ge=0.0, le=2.0)
     profile_temperature: float = Field(default=0.3, ge=0.0, le=2.0)
@@ -84,7 +84,7 @@ class Settings(BaseSettings):
     # At 8000 it truncated mid-JSON and failed the run.
     content_max_tokens: int = Field(default=16000, gt=0)
 
-    # -- Agent 0 external calls ----------------------------------------------
+    # Agent 0 external calls
     search_timeout_seconds: float = Field(default=25.0, gt=0)
     scrape_timeout_seconds: float = Field(default=25.0, gt=0)
     aeo_query_timeout_seconds: float = Field(default=60.0, gt=0)
@@ -98,24 +98,24 @@ class Settings(BaseSettings):
     aeo_first_model: str = "openai/gpt-4o"
     aeo_second_model: str = "gemini/gemini-3.6-flash"
 
-    # -- Prompt context trimming ---------------------------------------------
+    # Prompt context trimming
     # The scraped page is ~80% of the research blob and every downstream agent
     # embeds the whole thing. Trimming it saves ~37k tokens per run.
     site_content_prompt_chars: int = Field(default=1500, gt=0)
 
-    # -- Image generation -----------------------------------------------------
+    # Image generation
     # OpenAI retired dall-e-3; gpt-image-1 is current and returns base64.
     image_model: str = "gpt-image-1"
     image_size: str = "1024x1024"
     image_timeout_seconds: float = Field(default=120.0, gt=0)
     image_cap_per_run: int = Field(default=3, ge=0)
 
-    # -- Voice ----------------------------------------------------------------
+    # Voice
     elevenlabs_base_url: str = "https://api.elevenlabs.io/v1"
     elevenlabs_voice_id: str = "EXAVITQu4vr4xnSDxMaL"
     elevenlabs_timeout_seconds: float = Field(default=30.0, gt=0)
 
-    # -- Storage --------------------------------------------------------------
+    # Storage
     # Relative paths resolve against the backend directory, so the app behaves
     # the same regardless of the working directory it was launched from.
     chroma_path: str = "./chroma_data"
@@ -131,14 +131,14 @@ class Settings(BaseSettings):
     chroma_disable_embeddings: bool = False
     sqlite_path: str = "./blitz.db"
 
-    # -- HTTP -----------------------------------------------------------------
+    # HTTP
     # Empty means "development": allow the local Vite dev-server port range.
     # Any real deployment must set CORS_ORIGINS or the browser will be blocked.
     cors_origins: str = ""
     dev_cors_port_start: int = 5173
     dev_cors_port_end: int = 5200
 
-    # -- Access control ---------------------------------------------------
+    # Access control
     # Empty means "development": every route answers with no key required.
     # A real deployment must set ACCESS_KEY or every route that spends money
     # is open to anyone who finds the URL.
@@ -148,7 +148,7 @@ class Settings(BaseSettings):
     # who it was meant for.
     daily_run_cap: int = Field(default=0, ge=0)
 
-    # -- Live experiments -----------------------------------------------------
+    # Live experiments
     # Off by default, so every run behaves the same as before. When on, each new
     # run is randomly given the ads critic loop or skips it, and the thumbs people
     # give the ads step are compared between the two (see app/experiments.py).

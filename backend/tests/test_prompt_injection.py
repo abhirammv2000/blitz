@@ -39,9 +39,7 @@ from app.core.untrusted_content import wrap_untrusted
 pytestmark = pytest.mark.usefixtures("isolated_chroma")
 
 
-# ---------------------------------------------------------------------------
 # The wrapping helper
-# ---------------------------------------------------------------------------
 
 
 def test_wrap_untrusted_delimits_with_a_matching_tag():
@@ -123,9 +121,7 @@ def test_competitor_search_results_respects_the_limit_and_snippet_length():
     assert "y" * 501 not in out
 
 
-# ---------------------------------------------------------------------------
 # Every prompt template that embeds untrusted content says so
-# ---------------------------------------------------------------------------
 
 TEMPLATES_WITH_UNTRUSTED_CONTENT = [
     ("agent0.competitor_extraction", COMPETITOR_EXTRACTION_PROMPT),

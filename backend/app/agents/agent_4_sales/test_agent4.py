@@ -102,7 +102,7 @@ async def test_sales():
     data = json.loads(content)
     output = SalesOutput(**data)
 
-    # -- Email Sequences --
+    # Email Sequences
     print_section(f"EMAIL SEQUENCES ({len(output.email_sequences)} segments)")
     for seq in output.email_sequences:
         print(f"\n  Segment: {seq.segment}")
@@ -113,7 +113,7 @@ async def test_sales():
             body_preview = email.body[:200]
             print(f"      Body:    {body_preview}{'...' if len(email.body) > 200 else ''}")
 
-    # -- LinkedIn Templates --
+    # LinkedIn Templates
     print_section(f"LINKEDIN TEMPLATES ({len(output.linkedin_templates)} segments)")
     for tmpl in output.linkedin_templates:
         print(f"\n  Segment: {tmpl.segment}")
@@ -121,14 +121,14 @@ async def test_sales():
         print(f"    Follow-up 1: {tmpl.follow_up_1[:200]}{'...' if len(tmpl.follow_up_1) > 200 else ''}")
         print(f"    Follow-up 2: {tmpl.follow_up_2[:200]}{'...' if len(tmpl.follow_up_2) > 200 else ''}")
 
-    # -- Lead Scoring --
+    # Lead Scoring
     print_section(f"LEAD SCORING ({len(output.lead_scoring)} tiers)")
     for tier in output.lead_scoring:
         print(f"\n  {tier.tier}: {tier.description}")
         print(f"    Signals: {', '.join(tier.signals)}")
         print(f"    Action:  {tier.action}")
 
-    # -- Pipeline Stages --
+    # Pipeline Stages
     print_section(f"PIPELINE STAGES ({len(output.pipeline_stages)} stages)")
     for stage in output.pipeline_stages:
         print(f"\n  {stage.stage.upper()}: {stage.definition}")
@@ -136,7 +136,7 @@ async def test_sales():
         print(f"    Exit:  {stage.exit_criteria}")
         print(f"    Actions: {', '.join(stage.actions)}")
 
-    # -- Quality Checks --
+    # Quality Checks
     print_section("QUALITY CHECKS")
 
     # Segment coverage
@@ -175,7 +175,7 @@ async def test_sales():
     stages = [s.stage for s in output.pipeline_stages]
     print(f"  Pipeline stages: {stages}")
 
-    # -- Stats --
+    # Stats
     print_section("STATS")
     print(f"  Time:              {elapsed:.1f}s")
     print(f"  Email sequences:   {len(output.email_sequences)}")

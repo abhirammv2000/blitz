@@ -102,7 +102,7 @@ async def test_ads():
     data = json.loads(content)
     output = AdsOutput(**data)
 
-    # -- Step 2: Synthesize image prompts --
+    # Synthesize image prompts
     print("\n  Synthesizing image prompts via GPT-4o-mini...")
     ads_for_prompts = []
     for v in output.ad_visuals:
@@ -151,7 +151,7 @@ async def test_ads():
 
     print(f"  Image prompt synthesis: {img_elapsed:.1f}s, {len(img_prompts)} prompts generated")
 
-    # -- Ad Copies --
+    # Ad Copies
     print_section(f"AD COPIES ({len(output.ad_copies)} total)")
     for i, ad in enumerate(output.ad_copies, 1):
         print(f"  {i}. [{ad.platform}] Segment: {ad.segment}")
@@ -161,7 +161,7 @@ async def test_ads():
         print(f"     CTA:  {ad.cta}")
         print()
 
-    # -- Ad Visuals --
+    # Ad Visuals
     print_section(f"AD VISUALS ({len(output.ad_visuals)} total)")
     for i, vis in enumerate(output.ad_visuals, 1):
         print(f"  {i}. [{vis.platform}] Segment: {vis.segment}")
@@ -170,7 +170,7 @@ async def test_ads():
         print(f"     Prompt:  {vis.image_prompt[:150]}{'...' if len(vis.image_prompt) > 150 else ''}")
         print()
 
-    # -- A/B Variations --
+    # A/B Variations
     print_section(f"A/B VARIATIONS ({len(output.ab_variations)} total)")
     for i, ab in enumerate(output.ab_variations, 1):
         print(f"  {i}. [{ab.variant_label}] Ref: {ab.ad_copy_ref}")
@@ -179,7 +179,7 @@ async def test_ads():
         print(f"     Prompt: {ab.image_prompt[:120]}{'...' if len(ab.image_prompt) > 120 else ''}")
         print()
 
-    # -- Quality Checks --
+    # Quality Checks
     print_section("QUALITY CHECKS")
 
     # Segment coverage
@@ -225,7 +225,7 @@ async def test_ads():
     elif len(unique_prompts) == len(all_image_prompts):
         print("  OK: All image prompts are unique")
 
-    # -- Stats --
+    # Stats
     print_section("STATS")
     print(f"  Time:           {elapsed:.1f}s")
     print(f"  Ad copies:      {len(output.ad_copies)}")

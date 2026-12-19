@@ -32,7 +32,7 @@ def client(db):
         yield c
 
 
-# -- storage ---------------------------------------------------------------
+# storage
 
 
 def test_voting_again_changes_the_vote_instead_of_adding_one(db):
@@ -79,7 +79,7 @@ def test_the_first_assignment_for_a_run_sticks(db):
     assert rows == [("critic_on",)]
 
 
-# -- experiment results ----------------------------------------------------
+# experiment results
 
 
 def _seed(db, *, with_costs: bool):
@@ -146,7 +146,7 @@ def test_a_variant_with_no_ratings_has_no_rate(db):
     assert v["up_rate"] is None
 
 
-# -- endpoints -------------------------------------------------------------
+# endpoints
 
 
 def test_a_rating_posted_to_the_api_shows_up_in_the_summary(client):
@@ -190,7 +190,7 @@ def test_feedback_routes_need_the_access_key_once_one_is_set(client, monkeypatch
     assert client.get(f"/experiments/{ADS_CRITIC}").status_code == 401
 
 
-# -- pipeline start --------------------------------------------------------
+# pipeline start
 
 
 class _CapturingGraph:
