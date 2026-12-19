@@ -48,9 +48,7 @@ _VALID_PAYLOADS = {
 }
 
 
-# ---------------------------------------------------------------------------
 # grounding.py
-# ---------------------------------------------------------------------------
 
 
 def test_extract_entities_gets_company_and_competitors():
@@ -112,9 +110,7 @@ def test_score_grounding_all_generic_scores_zero():
     assert result["source_number_rate"] == 0.0
 
 
-# ---------------------------------------------------------------------------
 # schema_conformance.py
-# ---------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize("module_path,run_fn_name", AGENT_RUN_TARGETS, ids=[p for p, _ in AGENT_RUN_TARGETS])

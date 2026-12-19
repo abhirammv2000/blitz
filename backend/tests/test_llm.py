@@ -22,9 +22,7 @@ def _fresh_router():
     llm._router = None
 
 
-# ---------------------------------------------------------------------------
-# describe_exception - the blank error message bug
-# ---------------------------------------------------------------------------
+# describe_exception: the blank error message bug
 
 
 def test_timeout_error_produces_a_non_empty_message():
@@ -46,9 +44,7 @@ def test_no_exception_ever_renders_as_empty(exc):
     assert llm.describe_exception(exc).strip()
 
 
-# ---------------------------------------------------------------------------
 # Provider-aware credentials
-# ---------------------------------------------------------------------------
 
 
 def test_gemini_model_gets_the_gemini_key(monkeypatch):
@@ -81,9 +77,7 @@ def test_swapping_primary_to_gemini_also_swaps_its_credential(monkeypatch):
     assert entry["litellm_params"]["api_key"] == "gemini-key"
 
 
-# ---------------------------------------------------------------------------
 # Router wiring
-# ---------------------------------------------------------------------------
 
 
 def test_router_exposes_both_cost_tiers():
@@ -128,9 +122,7 @@ def test_gemini_2_5_models_are_not_referenced():
     assert "gemini-2.5" not in configured
 
 
-# ---------------------------------------------------------------------------
-# install_langfuse_tracing - additive, optional, idempotent
-# ---------------------------------------------------------------------------
+# install_langfuse_tracing: additive, optional, idempotent
 
 
 @pytest.fixture(autouse=True)

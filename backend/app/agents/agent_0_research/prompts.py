@@ -89,7 +89,7 @@ Return ONLY valid JSON with no markdown, no code fences:
 {{"summary": "...", "executive_summary": "..."}}
 """
 
-# ---------- AEO (Answer Engine Optimization) ----------
+# AEO (Answer Engine Optimization) ----------
 # Three blind prompt angles - the company name is NOT in the question.
 # We feed the category description (extracted from the site) so the LLM
 # answers a realistic customer query. After receiving the response we

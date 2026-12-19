@@ -27,9 +27,7 @@ def _ab(headline="Fast, simple, done", body="Short body copy here.", cta="Try it
     }
 
 
-# ---------------------------------------------------------------------------
 # _length_violations
-# ---------------------------------------------------------------------------
 
 
 def test_compliant_ad_has_no_violations():
@@ -108,9 +106,7 @@ def test_ab_variations_are_checked_too_not_just_ad_copies():
     assert "60 words" in violations[0]
 
 
-# ---------------------------------------------------------------------------
-# critic_ads_node - the deterministic check runs before any model call
-# ---------------------------------------------------------------------------
+# critic_ads_node: the deterministic check runs before any model call
 
 
 async def test_a_length_violation_rejects_without_calling_the_model(monkeypatch):

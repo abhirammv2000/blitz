@@ -44,9 +44,7 @@ def _call(**overrides):
     record_call(**payload)
 
 
-# ---------------------------------------------------------------------------
 # Context propagation
-# ---------------------------------------------------------------------------
 
 
 def test_agent_context_sets_and_restores():
@@ -81,9 +79,7 @@ async def test_concurrent_runs_keep_separate_identity():
     assert seen["run-y"] == ("run-y", "agent_5_ads")
 
 
-# ---------------------------------------------------------------------------
 # Recording and aggregation
-# ---------------------------------------------------------------------------
 
 
 def test_summary_totals_cost_and_tokens():
@@ -205,9 +201,7 @@ def test_queries_are_safe_on_an_empty_table():
     assert get_runs() == []
 
 
-# ---------------------------------------------------------------------------
 # Telemetry should never take the pipeline down with it
-# ---------------------------------------------------------------------------
 
 
 async def test_callback_records_a_successful_call():

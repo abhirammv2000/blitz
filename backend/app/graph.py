@@ -24,9 +24,7 @@ from app.agents.agent_5_ads.node import agent_5_ads_node
 from app.state import BlitzState
 from app.telemetry import agent_context
 
-# ---------------------------------------------------------------------------
 # Graph Builder Setup
-# ---------------------------------------------------------------------------
 
 # We use a StateGraph to pass around our BlitzState object between agents.
 builder = StateGraph(BlitzState)

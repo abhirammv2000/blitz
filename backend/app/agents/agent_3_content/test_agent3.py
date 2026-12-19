@@ -102,7 +102,7 @@ async def test_content():
     data = json.loads(content)
     output = ContentOutput(**data)
 
-    # -- Social Posts --
+    # Social Posts
     print_section(f"SOCIAL POSTS ({len(output.social_posts)} total)")
     for i, post in enumerate(output.social_posts, 1):
         print(f"  {i}. [{post.platform}] Segment: {post.segment}")
@@ -112,7 +112,7 @@ async def test_content():
         print(f"     CTA:  {post.cta}")
         print()
 
-    # -- Email Campaigns --
+    # Email Campaigns
     print_section(f"EMAIL CAMPAIGNS ({len(output.email_campaigns)} total)")
     for i, email in enumerate(output.email_campaigns, 1):
         print(f"  {i}. Segment: {email.segment}")
@@ -123,7 +123,7 @@ async def test_content():
         print(f"     CTA:     {email.cta}")
         print()
 
-    # -- Blog Outlines --
+    # Blog Outlines
     print_section(f"BLOG OUTLINES ({len(output.blog_outlines)} total)")
     for i, blog in enumerate(output.blog_outlines, 1):
         print(f"  {i}. \"{blog.title}\"")
@@ -134,14 +134,14 @@ async def test_content():
             print(f"       {j}. {sec}")
         print()
 
-    # -- Content Calendar --
+    # Content Calendar
     print_section(f"CONTENT CALENDAR ({len(output.content_calendar)} entries)")
     for entry in output.content_calendar:
         print(f"  {entry.timing:<22} | {entry.channel:<12} | {entry.content_type:<15} | {entry.segment}")
         print(f"  {'':22}   Ref: {entry.content_ref[:80]}")
         print()
 
-    # -- Quality Checks --
+    # Quality Checks
     print_section("QUALITY CHECKS")
 
     # Check segment coverage
@@ -169,7 +169,7 @@ async def test_content():
         weeks.add(week)
     print(f"  Calendar weeks:     {sorted(weeks)}")
 
-    # -- Stats --
+    # Stats
     print_section("STATS")
     print(f"  Time:            {elapsed:.1f}s")
     print(f"  Social posts:    {len(output.social_posts)}")

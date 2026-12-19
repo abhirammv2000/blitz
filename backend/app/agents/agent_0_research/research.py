@@ -364,7 +364,7 @@ async def aeo_check(
 
     await queue.put({"step": "aeo", "status": "running", "detail": f"Category: {category}. Querying models..."})
 
-    # Step 2: Run 3 blind prompts x 2 models concurrently
+    # Run 3 blind prompts x 2 models concurrently
     # These are two separate engines we're testing, not a primary and a backup,
     # so they don't go through the router. Keep them on models that actually
     # work: a dead model here just scores the company as "not mentioned" and
@@ -470,7 +470,7 @@ async def aeo_check(
         else:
             details.append(r)
 
-    # Step 3: Compute score from mention rate + position
+    # Compute score from mention rate + position
     # A probe that failed - timeout, provider error, anything caught above -
     # is not the same as a probe that ran and genuinely found nothing. The
     # old filter here checked `mentioned is not None`, which every entry

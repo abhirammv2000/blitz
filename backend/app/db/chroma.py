@@ -154,9 +154,7 @@ def get_agent_output(run_id: str, agent: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------------------
 # Prompt-facing reads
-# ---------------------------------------------------------------------------
 
 # site_content is the raw scraped page, and it's about 80% of the research
 # output. Every later agent pastes that whole JSON into its prompt, so without

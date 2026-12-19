@@ -138,7 +138,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 0: Research Scout
+  // Research Scout
   if (stepIndex === 0) {
     return (
       <StepLayout displayNumber={1} agentName={agentName} subtitle="Company Intelligence Dossier ready">
@@ -147,7 +147,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 1: Marketing Profile
+  // Marketing Profile
   if (stepIndex === 1) {
     return (
       <StepLayout displayNumber={2} agentName={agentName} subtitle="Marketing Profile ready">
@@ -156,7 +156,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 2: Audience Segments
+  // Audience Segments
   if (stepIndex === 2) {
     return (
       <StepLayout displayNumber={3} agentName={agentName} subtitle="Audience Segments ready">
@@ -165,7 +165,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 3: Content Strategist
+  // Content Strategist
   if (stepIndex === 3) {
     return (
       <StepLayout displayNumber={4} agentName={agentName} subtitle="Content Strategy ready">
@@ -174,7 +174,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 4: Sales Agent
+  // Sales Agent
   if (stepIndex === 4) {
     const salesOutput = output as SalesOutput
     const audienceOutput = agentOutputs[2] as AudienceOutput | undefined
@@ -210,7 +210,7 @@ export default function AgentStep({ stepIndex, agentName }: AgentStepProps) {
     )
   }
 
-  // Step 5: Ads Agent
+  // Ads Agent
   if (stepIndex === 5) {
     return (
       <StepLayout displayNumber={6} agentName={agentName} subtitle="Ad Creative ready">

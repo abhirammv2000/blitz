@@ -43,9 +43,7 @@ def test_settings_are_case_insensitive(monkeypatch):
     assert Settings(_env_file=None).primary_model == "openai/gpt-4o-mini"
 
 
-# ---------------------------------------------------------------------------
-# Validation - a bad value should fail loudly at startup
-# ---------------------------------------------------------------------------
+# Validation: a bad value should fail loudly at startup
 
 
 @pytest.mark.parametrize(
@@ -70,9 +68,7 @@ def test_log_level_is_normalised():
     assert _settings(log_level="debug").log_level == "DEBUG"
 
 
-# ---------------------------------------------------------------------------
 # CORS
-# ---------------------------------------------------------------------------
 
 
 def test_unset_cors_falls_back_to_the_dev_port_range():
@@ -95,9 +91,7 @@ def test_cors_tolerates_whitespace_and_empty_entries():
     ]
 
 
-# ---------------------------------------------------------------------------
 # Paths
-# ---------------------------------------------------------------------------
 
 
 def test_relative_paths_resolve_against_the_backend_directory():

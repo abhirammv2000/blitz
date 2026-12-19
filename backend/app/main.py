@@ -73,9 +73,7 @@ _backend_dir = Path(__file__).resolve().parent
 load_dotenv(_backend_dir / ".env", override=True)
 load_dotenv(_backend_dir.parent / ".env", override=True)
 
-# ---------------------------------------------------------------------------
 # App-level graph instance (set during startup)
-# ---------------------------------------------------------------------------
 
 graph = None  # type: ignore[assignment]
 
@@ -128,9 +126,7 @@ app.add_middleware(
 )
 
 
-# ---------------------------------------------------------------------------
 # Access control
-# ---------------------------------------------------------------------------
 # Every route that spends money or reads pipeline data requires this, except
 # /health (the load balancer's health check has no way to send it). An empty
 # ACCESS_KEY - the local default - turns the check off entirely.
@@ -143,18 +139,14 @@ async def require_access_key(x_blitz_key: str = Header(default="")) -> None:
         raise HTTPException(status_code=401, detail="Missing or invalid access key")
 
 
-# ---------------------------------------------------------------------------
 # Request / response models
-# ---------------------------------------------------------------------------
 
 
 class PipelineStartRequest(BaseModel):
     url: str
 
 
-# ---------------------------------------------------------------------------
 # SSE helpers
-# ---------------------------------------------------------------------------
 
 
 def sse_event(data: dict) -> str:
@@ -162,9 +154,7 @@ def sse_event(data: dict) -> str:
     return f"data: {json.dumps(data)}\n\n"
 
 
-# ---------------------------------------------------------------------------
 # Shared streaming helper
-# ---------------------------------------------------------------------------
 
 
 async def stream_graph_with_progress(run_id: str, graph_input: dict, config: dict):
@@ -245,9 +235,7 @@ async def stream_graph_with_progress(run_id: str, graph_input: dict, config: dic
         cleanup_queue(run_id)
 
 
-# ---------------------------------------------------------------------------
 # Endpoints
-# ---------------------------------------------------------------------------
 
 
 @app.get("/health")
@@ -337,9 +325,7 @@ async def pipeline_state(run_id: str):
     return state
 
 
-# ---------------------------------------------------------------------------
 # Ad image generation (user-triggered, capped at 3 per run)
-# ---------------------------------------------------------------------------
 
 IMAGE_CAP = settings.image_cap_per_run
 
@@ -371,9 +357,7 @@ async def generate_ad_image_endpoint(run_id: str, body: ImageGenRequest):
     return {"image_url": image_url, "remaining": remaining}
 
 
-# ---------------------------------------------------------------------------
 # Telemetry
-# ---------------------------------------------------------------------------
 
 
 @app.get("/telemetry/summary", dependencies=[Depends(require_access_key)])
@@ -406,9 +390,7 @@ async def telemetry_failures():
     return get_failures()
 
 
-# ---------------------------------------------------------------------------
 # User feedback and live experiments
-# ---------------------------------------------------------------------------
 
 
 class RatingRequest(BaseModel):
@@ -454,9 +436,7 @@ async def experiment_results(name: str):
     return feedback_db.get_experiment_results(name)
 
 
-# ---------------------------------------------------------------------------
-# Voice agent endpoints (ElevenLabs Conversational AI - browser WebSocket)
-# ---------------------------------------------------------------------------
+# Voice agent endpoints (ElevenLabs Conversational AI: browser WebSocket)
 
 
 @app.get("/voice/setup-check", response_model=SetupCheckResponse, dependencies=[Depends(require_access_key)])

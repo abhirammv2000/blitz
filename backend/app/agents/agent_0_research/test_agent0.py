@@ -71,15 +71,15 @@ async def test_full_pipeline(url: str):
     print_section("PROGRESS EVENTS")
     await drain_queue(queue)
 
-    # -- Executive Summary --
+    # Executive Summary
     print_section("EXECUTIVE SUMMARY")
     print(f"  {output.executive_summary}")
 
-    # -- Summary --
+    # Summary
     print_section("SUMMARY")
     print(f"  {output.summary[:1500]}")
 
-    # -- Press Coverage --
+    # Press Coverage
     print_section(f"PRESS COVERAGE ({len(output.press_coverage)} items)")
     for i, p in enumerate(output.press_coverage[:10]):
         title = p.get("title", "?")[:80]
@@ -90,7 +90,7 @@ async def test_full_pipeline(url: str):
         print(f"     {snippet}")
         print()
 
-    # -- Competitors --
+    # Competitors
     print_section(f"COMPETITORS ({len(output.competitors)} found)")
     for c in output.competitors:
         print(f"  - {c.get('name', '?')}")
@@ -99,7 +99,7 @@ async def test_full_pipeline(url: str):
         print(f"    Weaknesses:  {c.get('weaknesses', [])}")
         print()
 
-    # -- AEO --
+    # AEO
     print_section(f"AEO SCORE: {output.aeo_score:.1f}/10")
     for d in output.aeo_details:
         model = d.get("model", "?")
@@ -111,11 +111,11 @@ async def test_full_pipeline(url: str):
         print(f"    Quote: {quote}")
         print()
 
-    # -- Site Content --
+    # Site Content
     print_section("SITE CONTENT (first 500 chars)")
     print(f"  {output.site_content[:500]}")
 
-    # -- Stats --
+    # Stats
     print_section("STATS")
     print(f"  Time:          {elapsed:.1f}s")
     print(f"  Press items:   {len(output.press_coverage)}")
@@ -123,7 +123,7 @@ async def test_full_pipeline(url: str):
     print(f"  AEO Score:     {output.aeo_score:.1f}/10")
     print(f"  Site chars:    {len(output.site_content)}")
 
-    # -- Save full output to file for inspection --
+    # Save full output to file for inspection
     outfile = os.path.join(os.path.dirname(__file__), "test_agent0_output.json")
     with open(outfile, "w", encoding="utf-8") as f:
         json.dump(output.model_dump(), f, indent=2, ensure_ascii=False)
