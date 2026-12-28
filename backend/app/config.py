@@ -84,6 +84,11 @@ class Settings(BaseSettings):
     # At 8000 it truncated mid-JSON and failed the run.
     content_max_tokens: int = Field(default=16000, gt=0)
 
+    # The single-agent version (app/agents/single_agent.py) writes in one reply what the five agents write in five,
+    # so it needs the room and the time of all of them. The normal 90 second limit would stop it halfway.
+    single_agent_max_tokens: int = Field(default=60000, gt=0)
+    single_agent_timeout_seconds: float = Field(default=600.0, gt=0)
+
     # Agent 0 external calls
     search_timeout_seconds: float = Field(default=25.0, gt=0)
     scrape_timeout_seconds: float = Field(default=25.0, gt=0)
