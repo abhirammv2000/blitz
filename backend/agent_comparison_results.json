@@ -3,8 +3,8 @@
   "single_failed": 1,
   "multi": {
     "rules": 0.9537,
-    "unsupported_statistics": 5.7647,
-    "statistics": 32.0588,
+    "unsupported_statistics": 9.9412,
+    "statistics": 29.9412,
     "segments": 4.4706,
     "copy_words": 3784.5294,
     "ab_variations": 18,
@@ -16,8 +16,8 @@
   },
   "single": {
     "rules": 0.9142,
-    "unsupported_statistics": 2.8824,
-    "statistics": 21.2941,
+    "unsupported_statistics": 6.8235,
+    "statistics": 19.7059,
     "segments": 4.1765,
     "copy_words": 2830.4118,
     "ab_variations": 9.4706,
@@ -38,14 +38,14 @@
       "p": 0.00098
     },
     "unsupported_statistics": {
-      "single_minus_multi": -2.8824,
+      "single_minus_multi": -3.1176,
       "interval": [
-        -4.8235,
+        -5.5882,
         -1.0588
       ],
-      "single_higher": 5,
+      "single_higher": 3,
       "multi_higher": 11,
-      "p": 0.21011
+      "p": 0.05737
     },
     "copy_words": {
       "single_minus_multi": -954.1176,

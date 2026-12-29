@@ -12,21 +12,13 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 
+from app.quality.claims import Evidence, claims
+
 _PLATFORMS = ("Google Ads", "Meta Ads", "LinkedIn Ads")
 _HEADLINE_LIMIT = {"Google Ads": 30, "Meta Ads": 40, "LinkedIn Ads": 40}
 _HASHTAGS = {"instagram": (5, 8), "twitter": (2, 3), "linkedin": (2, 4)}
 _STAGES = ["prospect", "contacted", "engaged", "converted"]
 _FORMULA = re.compile(r"^for .+ who .+ is the .+ that ", re.IGNORECASE | re.DOTALL)
-
-# A statistic is a number that claims something: a percentage, money, a multiple, or a count of 1,000 or more.
-# Plain small numbers ("3 tips", "15 minutes", "Week 2") are not claims about the company.
-_STATISTIC = re.compile(
-    r"[$€£]\s?\d[\d,.]*\s?(?:[kmbt]\b|million|billion|trillion)?"
-    r"|\d[\d,.]*\s?%"
-    r"|\d[\d,.]*\s?(?:[kmb]\b|million|billion)"
-    r"|\b\d+(?:\.\d+)?x\b|\b\d{1,3}(?:,\d{3})+\b|\b\d{4,}\b",
-    re.IGNORECASE,
-)
 
 
 def words(text: str) -> int:
@@ -47,26 +39,6 @@ def _platform(name: str) -> str:
     return "twitter" if "twitter" in name or name in ("x", "x.com") else name
 
 
-def _digits(number: str) -> str:
-    return re.sub(r"[^\d.]", "", number).strip(".")
-
-
-def statistics_in(text: str) -> list[str]:
-    """Statistics claimed in a text, leaving out years and "100%", which is a figure of speech more often than not."""
-    found = (m.group().strip() for m in _STATISTIC.finditer(text))
-    return [f for f in found if not re.fullmatch(r"(19|20)\d\d|100\s?%", f)]
-
-
-def _strings(value) -> list[str]:
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, dict):
-        return [s for v in value.values() for s in _strings(v)]
-    if isinstance(value, list):
-        return [s for v in value for s in _strings(v)]
-    return [] if value is None or isinstance(value, bool) else [str(value)]
-
-
 def outward_copy(package: dict) -> list[str]:
     """The texts a customer would read. Internal notes, such as deal sizes for a persona, are left out."""
     content, sales, ads = package["content"], package["sales"], package["ads"]
@@ -80,10 +52,10 @@ def outward_copy(package: dict) -> list[str]:
 
 
 def unsupported_statistics(package: dict, research: dict) -> tuple[int, int]:
-    """(statistics in the copy that are nowhere in the research, all statistics in the copy)."""
-    known = {_digits(n) for s in _strings(research) for n in re.findall(r"\d[\d,.]*", s)}
-    claimed = [s for text in outward_copy(package) for s in statistics_in(text)]
-    return sum(_digits(c) not in known for c in claimed), len(claimed)
+    """(figures in the copy that the research does not have, all figures in the copy)."""
+    evidence = Evidence(research)
+    claimed = [c for text in outward_copy(package) for c in claims(text)]
+    return sum(not evidence.supports(c) for c in claimed), len(claimed)
 
 
 def check_package(package: dict, research: dict) -> dict[str, tuple[int, int]]:

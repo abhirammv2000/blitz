@@ -281,7 +281,7 @@ Failures are injected independently on each attempt, which is kinder to retries 
 | Prompt rules kept | 95.4% | 91.4% |
 | Ad headlines within the length limit | 98% | 77% |
 | Words of copy | 3,785 | 2,830 |
-| Statistics that are not in the research | 98 of 545 | 49 of 362 |
+| Figures that are not in the research | 169 of 509 | 116 of 335 |
 | Blind judge, 68 pieces | 30 wins | 28 wins, 10 ties |
 | Median time | 175 s | 94 s |
 | Cost from January 2027 (half that before) | $0.31 | $0.15 |
@@ -293,7 +293,7 @@ What I take from it:
 - **Splitting the work did not make the copy better.** It made it fuller and closer to the rules. One call that has to write everything writes less of each part and drops limits such as ad headline length. A length check in code would catch those for free.
 - **The ads critic did nothing in these runs.** It approved all 18 on the first pass.
 - **Content, sales and ads never read each other.** Run at the same time, the same five agents would take about 103 s instead of 175 s for the same money. That is worked out from the logged times and is not built.
-- **Both versions invent statistics** ("68% of enterprise product launches are delayed"). That is a bigger problem than the number of agents.
+- **Both versions make up about a third of their figures** ("68% of enterprise product launches are delayed"), although the prompt forbids it. That is a bigger problem than the number of agents. A figure counts as made up when the research does not have the same value of the same kind. My first count only looked for matching digits and accepted ones it found in image names and links, so it reported about half as many.
 
 Limits: the pipeline runs are from August and the single calls from December, so part of the time difference could be the service. The pipeline side uses complete runs only (19 of 22 logged runs finished, and the log does not say why the other 3 stopped), so the first row is not a fair reliability comparison. The judge is the same model that wrote the copy. An earlier judge that read two whole packages picked the one shown first in 33 of 34 comparisons, so I threw that result out. The one used here sees one short piece at a time, in both orders, and a side only wins if it wins both.
 

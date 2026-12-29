@@ -11,7 +11,7 @@ import agent_comparison as ac
 from app.agents import single_agent as sa
 from app.core import llm
 from app.db import get_agent_output, store_agent_output
-from app.evals.package_rules import check_package, score, statistics_in, unsupported_statistics
+from app.evals.package_rules import check_package, score, unsupported_statistics
 
 RESEARCH = {
     "company_name": "Acme",
@@ -193,17 +193,6 @@ def test_an_ad_reference_is_matched_however_it_is_joined(sign):
     for v in package["ads"]["ab_variations"]:
         v["ad_copy_ref"] = v["ad_copy_ref"].replace(" - ", sign)
     assert check_package(package, RESEARCH)["ads: 2-3 variations of every ad"] == (12, 12)
-
-
-def test_statistics_are_claims_and_not_every_number():
-    assert statistics_in("Save 40% and $1.5M across 2,500 teams, 3x faster, 10k users") == [
-        "40%",
-        "$1.5M",
-        "2,500",
-        "3x",
-        "10k",
-    ]
-    assert statistics_in("3 tips for week 2 of 2026, 100% free, in 15 minutes") == []
 
 
 def test_an_invented_statistic_is_told_from_one_in_the_research():
