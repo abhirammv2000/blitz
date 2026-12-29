@@ -420,3 +420,30 @@ def test_the_summary_compares_like_with_like(source):
     assert s["paired"]["seconds"]["multi_higher"] == 2
     assert s["rules"]["ads: headline length"] == {"multi": 1.0, "single": pytest.approx(11 / 12, abs=1e-3)}
     json.dumps(s)
+
+
+async def test_a_refused_call_stops_the_run_and_is_not_a_failure_of_the_agent(source, tmp_path, monkeypatch):
+    class Refuses:
+        calls = 0
+
+        async def acompletion(self, **kwargs):
+            self.calls += 1
+            raise RuntimeError("402 prepayment credits are depleted")
+
+    router = Refuses()
+    monkeypatch.setattr(llm, "_router", router)
+    await ac.run_single(source, tmp_path / "single.jsonl", max_usd=1)
+    assert router.calls == 1
+    assert ac.read_lines(tmp_path / "single.jsonl") == []
+
+
+def test_the_comparison_never_retries_or_falls_back(monkeypatch):
+    monkeypatch.setattr(llm, "_router", None)
+    router = ac.bare_router()
+    assert router.num_retries == 0
+    assert not router.fallbacks
+
+
+def test_an_unreadable_judgement_does_not_count_as_a_tie():
+    unread = [{"run_id": "1", "single_is": s, "verdict": {}} for s in "AB"]
+    assert ac.combine(unread)["overall"] == {}

@@ -11,7 +11,8 @@ from identical input. Research (agent 0) and image prompts are the same step in 
 
 `run` and `judge` call a paid model. --max-usd is a hard limit on each: no call starts once the tokens used so far,
 thinking tokens included, are worth that much. Results are saved as they arrive, so a stopped run goes on where it
-left off. The generated packages stay on this machine. Only the summary is meant to be committed.
+left off. A call the service refuses (no credit left, rate limit, outage) stops the run and is not counted against
+either design. The generated packages stay on this machine. Only the summary is meant to be committed.
 """
 
 from __future__ import annotations
@@ -104,8 +105,14 @@ def load_logged(source: Path) -> dict[str, dict]:
 # ---- spending ----
 
 
-class OverBudget(Exception):
-    pass
+class Stop(Exception):
+    """The run has to end here. Nothing is recorded for the call that caused it."""
+
+
+def bare_router():
+    """The app's model without its retries and its fallback: a retried call would be paid for without being counted,
+    and a fallback would answer with a different model."""
+    return llm._router or llm.build_router(resilience_disabled=True)
 
 
 class Meter:
@@ -117,9 +124,12 @@ class Meter:
 
     async def acompletion(self, **kwargs):
         if self.spent >= self.max_usd:
-            raise OverBudget(f"${self.spent:.3f} of ${self.max_usd} used")
+            raise Stop(f"${self.spent:.3f} of the ${self.max_usd} limit used")
         started = time.perf_counter()
-        response = await self.inner.acompletion(**kwargs)
+        try:
+            response = await self.inner.acompletion(**kwargs)
+        except Exception as e:
+            raise Stop(f"the service refused a call: {type(e).__name__}: {str(e)[:300]}") from e
         usage = response.usage
         tokens_in = usage.prompt_tokens
         # from the total, so thinking tokens are counted whichever field the provider puts them in
@@ -153,7 +163,7 @@ async def run_single(source: Path, out: Path, max_usd: float, limit: int = 0) ->
     logged = load_logged(source)
     done = read_lines(out)
     finished = {r["run_id"] for r in done}
-    meter = Meter(llm.get_router(), max_usd, spent_in(done))
+    meter = Meter(bare_router(), max_usd, spent_in(done))
     llm._router = meter
     todo = [r for r in logged if r not in finished][: limit or None]
     print(f"{len(logged)} logged companies, {len(finished)} done, {len(todo)} to run, ${meter.spent:.3f} spent so far")
@@ -164,8 +174,8 @@ async def run_single(source: Path, out: Path, max_usd: float, limit: int = 0) ->
         record = {"run_id": run_id, "company": research["company_name"], "package": None, "error": None}
         try:
             record["package"] = (await run_single_agent(run_id)).model_dump()
-        except OverBudget as stop:
-            print(f"stopped at the limit: {stop}")
+        except Stop as stop:
+            print(f"stopped: {stop}")
             return
         except Exception as e:  # noqa: BLE001 - a package that cannot be read is a result, not a reason to stop
             record["error"] = f"{type(e).__name__}: {str(e)[:300]}"
@@ -223,7 +233,7 @@ async def judge(source: Path, singles: Path, out: Path, max_usd: float) -> None:
     logged = load_logged(source)
     done = read_lines(out)
     finished = {(r["run_id"], r["single_is"]) for r in done}
-    meter = Meter(llm.get_router(), max_usd, spent_in(done))
+    meter = Meter(bare_router(), max_usd, spent_in(done))
     for r in read_lines(singles):
         if not r["package"]:
             continue
@@ -238,16 +248,16 @@ async def judge(source: Path, singles: Path, out: Path, max_usd: float) -> None:
             prompt = JUDGE_PROMPT.format(research=json.dumps(research, ensure_ascii=False), a=a, b=b)
             try:
                 response = await meter.acompletion(
-                    model="primary", messages=[{"role": "user", "content": prompt}], temperature=0.0,
+                    model="primary", messages=[{"role": "user", "content": prompt}], temperature=0.0, timeout=300,
                     response_format={"type": "json_object"},
                 )  # fmt: skip
                 verdict = json.loads(response.choices[0].message.content)
-            except OverBudget as stop:
-                print(f"stopped at the limit: {stop}")
+            except Stop as stop:
+                print(f"stopped: {stop}")
                 return
             except ValueError as e:
                 print(f"  {r['company']}: the judge's answer could not be read ({e})")
-                continue
+                verdict = {}  # kept, so its cost is counted, and left out of the result
             who = {"run_id": r["run_id"], "company": r["company"], "single_is": single_is}
             append(out, {**who, "verdict": verdict, **meter.last})
             overall = winner(verdict, "overall", single_is)
@@ -265,6 +275,8 @@ def combine(judgements: list[dict]) -> dict[str, Counter]:
     """One result per company and question. A side wins only if it won in both orders."""
     by_run = defaultdict(list)
     for j in judgements:
+        if not j["verdict"]:
+            continue
         by_run[j["run_id"]].append(j)
     out = {q: Counter() for q in QUESTIONS}
     for pair in by_run.values():
