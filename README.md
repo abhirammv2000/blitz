@@ -249,12 +249,13 @@ CI runs the tests, the linter and the frontend build on every push.
 
 ## Evals
 
-Two scripts check the pipeline's safety nets. Neither makes a network call or costs anything.
+The first two scripts check the pipeline's safety nets, with no network call and no cost. The third calls a paid model and stops at `--max-usd`.
 
 ```
 cd backend
 python run_evals.py               # schema conformance and the grounding detector
 python reliability_benchmark.py   # how much the router's retries help
+python agent_comparison.py --help # one agent against five
 ```
 
 **Schema conformance.** Each of the five agents that parse model JSON (profile through ads) is given four bad responses: plain text, valid JSON in the wrong shape, an empty string, and truncated JSON. All 20 were rejected, and every agent accepted a well-formed response. Agent 0 is left out because it has its own fallback path.
@@ -271,6 +272,32 @@ python reliability_benchmark.py   # how much the router's retries help
 | 30% | 27.2% | 0% | 97.8% | 0% |
 
 Failures are injected independently on each attempt, which is kinder to retries than a real rate-limit storm, where a retry a moment later hits the same wall. Read it as what the config buys against independent transient errors, not as a failure rate for any provider.
+
+**One agent against five.** `app/agents/single_agent.py` writes the profile, audience, content, sales and ads in one call, with rules cut out of the five agents' own prompts. `agent_comparison.py` compares it with 18 logged pipeline runs, one per company, from the same stored research and on the same model (Gemini 3.6 Flash). The app still runs the five agents.
+
+| | Five agents and the critic | One call |
+|---|---|---|
+| Packages that could be read | 18 of 18 (picked for being complete, see below) | 17 of 18 |
+| Prompt rules kept | 95.4% | 91.4% |
+| Ad headlines within the length limit | 98% | 77% |
+| Words of copy | 3,785 | 2,830 |
+| Statistics that are not in the research | 98 of 545 | 49 of 362 |
+| Blind judge, 68 pieces | 30 wins | 28 wins, 10 ties |
+| Median time | 175 s | 94 s |
+| Cost from January 2027 (half that before) | $0.31 | $0.15 |
+
+The rows below the first cover the 17 companies with a package on both sides. The rules, the word count, the time and the cost differ by more than chance (p < 0.001). The writing does not (p = 0.90).
+
+What I take from it:
+
+- **Splitting the work did not make the copy better.** It made it fuller and closer to the rules. One call that has to write everything writes less of each part and drops limits such as ad headline length. A length check in code would catch those for free.
+- **The ads critic did nothing in these runs.** It approved all 18 on the first pass.
+- **Content, sales and ads never read each other.** Run at the same time, the same five agents would take about 103 s instead of 175 s for the same money. That is worked out from the logged times and is not built.
+- **Both versions invent statistics** ("68% of enterprise product launches are delayed"). That is a bigger problem than the number of agents.
+
+Limits: the pipeline runs are from August and the single calls from December, so part of the time difference could be the service. The pipeline side uses complete runs only (19 of 22 logged runs finished, and the log does not say why the other 3 stopped), so the first row is not a fair reliability comparison. The judge is the same model that wrote the copy. An earlier judge that read two whole packages picked the one shown first in 33 of 34 comparisons, so I threw that result out. The one used here sees one short piece at a time, in both orders, and a side only wins if it wins both.
+
+The summary is in `backend/agent_comparison_results.json`.
 
 ## Feedback and experiments
 

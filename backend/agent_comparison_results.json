@@ -1,0 +1,255 @@
+{
+  "companies": 18,
+  "single_failed": 1,
+  "multi": {
+    "rules": 0.9537,
+    "unsupported_statistics": 5.7647,
+    "statistics": 32.0588,
+    "segments": 4.4706,
+    "copy_words": 3784.5294,
+    "ab_variations": 18,
+    "seconds": 174.72,
+    "input_tokens": 39199.1176,
+    "output_tokens": 33255.1765,
+    "usd": 0.3082,
+    "seconds_if_parallel": 102.6
+  },
+  "single": {
+    "rules": 0.9142,
+    "unsupported_statistics": 2.8824,
+    "statistics": 21.2941,
+    "segments": 4.1765,
+    "copy_words": 2830.4118,
+    "ab_variations": 9.4706,
+    "seconds": 93.95,
+    "input_tokens": 7967.3529,
+    "output_tokens": 18103.7059,
+    "usd": 0.1477
+  },
+  "paired": {
+    "rules": {
+      "single_minus_multi": -0.0395,
+      "interval": [
+        -0.0544,
+        -0.0251
+      ],
+      "single_higher": 1,
+      "multi_higher": 14,
+      "p": 0.00098
+    },
+    "unsupported_statistics": {
+      "single_minus_multi": -2.8824,
+      "interval": [
+        -4.8235,
+        -1.0588
+      ],
+      "single_higher": 5,
+      "multi_higher": 11,
+      "p": 0.21011
+    },
+    "copy_words": {
+      "single_minus_multi": -954.1176,
+      "interval": [
+        -1213.8235,
+        -715.8824
+      ],
+      "single_higher": 1,
+      "multi_higher": 16,
+      "p": 0.00027
+    },
+    "seconds": {
+      "single_minus_multi": -85.2574,
+      "interval": [
+        -94.6718,
+        -76.0056
+      ],
+      "single_higher": 0,
+      "multi_higher": 17,
+      "p": 2e-05
+    },
+    "usd": {
+      "single_minus_multi": -0.1605,
+      "interval": [
+        -0.1727,
+        -0.1483
+      ],
+      "single_higher": 0,
+      "multi_higher": 17,
+      "p": 2e-05
+    }
+  },
+  "rules": {
+    "profile: 3-4 values": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "profile: positioning follows the format": {
+      "multi": 0.941,
+      "single": 0.882
+    },
+    "profile: 2-3 audiences": {
+      "multi": 1.0,
+      "single": 0.941
+    },
+    "profile: 3-5 USPs": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "profile: 2-3 competitive edges": {
+      "multi": 0.824,
+      "single": 0.529
+    },
+    "profile: 3-4 messaging pillars": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "profile: 3-4 marketing gaps": {
+      "multi": 0.941,
+      "single": 0.824
+    },
+    "audience: 4-5 segments": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "audience: at least one medium or low fit": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "audience: pain points not copied from the profile": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: one post per segment and platform": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: one email per segment": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: one blog outline per segment": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "sales: one sequence of 3 emails per segment": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "sales: LinkedIn messages for every segment": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "ads: an ad for every segment and platform": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "all: segment names match the audience part": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: LinkedIn posts of 150-200 words": {
+      "multi": 0.303,
+      "single": 0.014
+    },
+    "content: number of hashtags": {
+      "multi": 0.996,
+      "single": 0.995
+    },
+    "content: Twitter posts under 280 characters": {
+      "multi": 0.987,
+      "single": 1.0
+    },
+    "content: preview text at most 90 characters": {
+      "multi": 0.987,
+      "single": 1.0
+    },
+    "content: email body at most 200 words": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: at most 5 blog sections": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "content: 3-4 calendar entries a week": {
+      "multi": 0.941,
+      "single": 0.941
+    },
+    "content: each week mixes segments and channels": {
+      "multi": 0.956,
+      "single": 0.897
+    },
+    "sales: days between emails": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "sales: connection request at most 300 characters": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "sales: hot, warm and cold tiers": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "sales: the 4 stages in order": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "ads: headline length": {
+      "multi": 0.978,
+      "single": 0.77
+    },
+    "ads: at most 50 words": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "ads: Meta body of 125-250 characters": {
+      "multi": 1.0,
+      "single": 1.0
+    },
+    "ads: LinkedIn body of 100-200 characters": {
+      "multi": 1.0,
+      "single": 0.958
+    },
+    "ads: 2-3 variations of every ad": {
+      "multi": 0.557,
+      "single": 0.329
+    }
+  },
+  "judge": {
+    "positioning": {
+      "multi": 6,
+      "single": 9,
+      "tie": 2,
+      "p": 0.6072
+    },
+    "post": {
+      "multi": 10,
+      "single": 6,
+      "tie": 1,
+      "p": 0.4545
+    },
+    "email": {
+      "multi": 8,
+      "single": 7,
+      "tie": 2,
+      "p": 1.0
+    },
+    "ad": {
+      "multi": 6,
+      "single": 6,
+      "tie": 5,
+      "p": 1.0
+    },
+    "all": {
+      "multi": 30,
+      "single": 28,
+      "tie": 10,
+      "p": 0.8957
+    }
+  },
+  "judge_picked_first": [
+    60,
+    136
+  ]
+}

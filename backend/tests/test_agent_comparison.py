@@ -360,11 +360,11 @@ async def test_a_judge_that_always_picks_the_first_package_ends_in_ties(source, 
     monkeypatch.setattr(llm, "_router", FakeRouter(json.dumps(make_package())))
     await ac.run_single(source, singles, max_usd=1)
 
-    monkeypatch.setattr(llm, "_router", FakeRouter(json.dumps({q: "A" for q in ac.QUESTIONS})))
+    monkeypatch.setattr(llm, "_router", FakeRouter(json.dumps({"better": "A"})))
     await ac.judge(source, singles, judged, max_usd=1)
 
     judgements = ac.read_lines(judged)
-    assert len(judgements) == 4
+    assert len(judgements) == 16
     assert all(c == {"tie": 2} for c in ac.combine(judgements).values())
 
 
@@ -372,29 +372,29 @@ async def test_the_judge_is_not_told_who_wrote_what(source, tmp_path, monkeypatc
     singles = tmp_path / "single.jsonl"
     monkeypatch.setattr(llm, "_router", FakeRouter(json.dumps(make_package())))
     await ac.run_single(source, singles, max_usd=1)
-    router = FakeRouter(json.dumps({q: "tie" for q in ac.QUESTIONS}))
+    router = FakeRouter(json.dumps({"better": "tie"}))
     monkeypatch.setattr(llm, "_router", router)
     await ac.judge(source, singles, tmp_path / "judged.jsonl", max_usd=1)
     for call in router.calls:
         prompt = call["messages"][0]["content"].lower()
-        assert "single" not in prompt and "multi-agent" not in prompt and "pipeline_stages" in prompt
+        assert "single" not in prompt and "multi-agent" not in prompt and "## text a" in prompt
 
 
 def test_a_side_wins_only_when_it_wins_in_both_orders():
     def judgement(run, single_is, answer):
-        return {"run_id": run, "single_is": single_is, "verdict": {q: answer for q in ac.QUESTIONS}}
+        return {"run_id": run, "piece": "email", "single_is": single_is, "verdict": {"better": answer}}
 
     result = ac.combine(
         [
             judgement("1", "A", "A"),
-            judgement("1", "B", "B"),
+            judgement("1", "B", "Text B"),
             judgement("2", "A", "B"),
             judgement("2", "B", "A"),
             judgement("3", "A", "A"),
             judgement("3", "B", "tie"),
             judgement("4", "A", "A"),  # its other half is missing, so it is not counted
         ]
-    )["overall"]
+    )["email"]
     assert result == {"single": 1, "multi": 1, "tie": 1}
 
 
@@ -445,5 +445,5 @@ def test_the_comparison_never_retries_or_falls_back(monkeypatch):
 
 
 def test_an_unreadable_judgement_does_not_count_as_a_tie():
-    unread = [{"run_id": "1", "single_is": s, "verdict": {}} for s in "AB"]
-    assert ac.combine(unread)["overall"] == {}
+    unread = [{"run_id": "1", "piece": "email", "single_is": s, "verdict": {}} for s in "AB"]
+    assert ac.combine(unread)["email"] == {}
